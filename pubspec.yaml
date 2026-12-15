@@ -37,6 +37,7 @@ dependencies:
   flutter_secure_storage: 11.2.0
   material_ui: ^1.14.0
   image_picker: ^1.2.4
+  http: ^1.7.0
 
 dev_dependencies:
   flutter_test:

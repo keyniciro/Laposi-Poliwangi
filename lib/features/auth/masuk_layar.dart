@@ -9,6 +9,10 @@ class MasukLayar extends StatelessWidget {
   final String? pesan;
   final VoidCallback onMasuk;
 
+  /// Kalau diisi, form menampilkan tombol "Daftar" (mode API sungguhan).
+  /// Kalau null (server simulasi), tampilan sama seperti sebelumnya.
+  final VoidCallback? onDaftar;
+
   const MasukLayar({
     super.key,
     required this.nama,
@@ -16,6 +20,7 @@ class MasukLayar extends StatelessWidget {
     required this.memuat,
     required this.pesan,
     required this.onMasuk,
+    this.onDaftar,
   });
 
   @override
@@ -32,7 +37,9 @@ class MasukLayar extends StatelessWidget {
           TextField(
             controller: nama,
             textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(labelText: 'Nama pengguna'),
+            decoration: InputDecoration(
+              labelText: onDaftar != null ? 'NIM / NIP atau email' : 'Nama pengguna',
+            ),
           ),
           const SizedBox(height: 12),
           TextField(
@@ -55,8 +62,15 @@ class MasukLayar extends StatelessWidget {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ],
-          const SizedBox(height: 24),
-          const Text('Akun latihan: mahasiswa / sari / admin. Sandi: latihan'),
+          if (onDaftar != null)
+            TextButton(
+              onPressed: memuat ? null : onDaftar,
+              child: const Text('Belum punya akun? Daftar'),
+            )
+          else ...[
+            const SizedBox(height: 24),
+            const Text('Akun latihan: mahasiswa / sari / admin. Sandi: latihan'),
+          ],
         ],
       ),
     );
