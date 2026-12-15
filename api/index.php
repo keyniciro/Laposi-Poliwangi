@@ -372,6 +372,39 @@ try {
             }
             keluarkan(petakanLaporan(ambilLaporan($pdo, $id)));
         }
+                case 'laporan/hapus': {
+            if ($metode !== 'POST') throw new Galat(405, 'Gunakan POST.');
+            $p = penggunaSaatIni($pdo);
+            $id = (int)($_GET['id'] ?? 0);
+            $laporan = ambilLaporan($pdo, $id);
+            // Hanya mahasiswa pemilik, dan hanya laporan yang masih menunggu.
+            if ($p['peran'] !== 'mahasiswa'
+                || $laporan['user_id'] !== $p['id']
+                || $laporan['status'] !== 'menunggu') {
+                throw new Galat(403, 'Tidak berhak.');
+            }
+            $st = $pdo->prepare('SELECT url FROM report_photos WHERE report_id = ?');
+            $st->execute([$id]);
+            $foto = $st->fetchAll(PDO::FETCH_COLUMN);
+            $pdo->beginTransaction();
+            try {
+                foreach (['report_photos', 'report_updates', 'notifications'] as $tabel) {
+                    $pdo->prepare("DELETE FROM $tabel WHERE report_id = ?")->execute([$id]);
+                }
+                $pdo->prepare('DELETE FROM reports WHERE id = ?')->execute([$id]);
+                $pdo->commit();
+            } catch (Throwable $e) {
+                $pdo->rollBack();
+                throw $e;
+            }
+            foreach ($foto as $url) {
+                if (is_string($url) && !preg_match('#^https?://#', $url)) {
+                    @unlink(__DIR__ . '/uploads/' . basename($url));
+                }
+            }
+            keluarkan(['ok' => true]);
+        }
+
 
         default:
             throw new Galat(404, 'Rute tidak ada.');
