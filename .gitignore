@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# API: sandi database dan foto unggahan jangan ikut ke Git
+api/config.php
+api/uploads/*
+!api/uploads/.gitkeep

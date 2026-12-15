@@ -26,6 +26,10 @@ abstract interface class RepositoriLaporan {
     required StatusLaporan status,
     required String tanggapan,
   });
+
+  /// Mahasiswa menghapus laporannya sendiri yang masih berstatus menunggu.
+  /// Galat: 403 bukan miliknya atau sudah diproses, 404 tidak ada.
+  Future<void> hapus(String id);
 }
 
 class RepositoriLaporanImpl implements RepositoriLaporan {
@@ -64,6 +68,9 @@ class RepositoriLaporanImpl implements RepositoriLaporan {
   }) async => _petakan(
     await _service.tanggapi(id, {'status': status.name, 'tanggapan': tanggapan}),
   );
+
+  @override
+  Future<void> hapus(String id) => _service.hapus(id);
 
   static Laporan _petakan(BarisMentah b) => Laporan(
     id: b['id'] as String,
