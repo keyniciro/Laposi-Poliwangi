@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # laposi_poliwangi
 
 A new Flutter project.
@@ -15,3 +16,6 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# Laposi-Poliwangi
+>>>>>>> 5560fdc1eb8d60dc4a6c2b8639065cb6153bebb7
