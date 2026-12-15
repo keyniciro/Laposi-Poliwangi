@@ -45,10 +45,47 @@ class _DetailMahasiswaState extends State<DetailMahasiswa> {
     super.dispose();
   }
 
+  Future<void> _hapus() async {
+    final yakin = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Hapus laporan?'),
+        content: const Text('Laporan ini akan dihapus permanen.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (yakin != true) return;
+    final ok = await _vm.hapus();
+    if (ok && mounted) Navigator.of(context).pop(true);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Detail laporan')),
+      appBar: AppBar(
+        title: const Text('Detail laporan'),
+        actions: [
+          ListenableBuilder(
+            listenable: _vm,
+            builder: (context, _) => _vm.bisaHapus
+                ? IconButton(
+                    tooltip: 'Hapus laporan',
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: _vm.menghapus ? null : _hapus,
+                  )
+                : const SizedBox.shrink(),
+          ),
+        ],
+      ),
       body: ListenableBuilder(
         listenable: _vm,
         builder: (context, _) {
@@ -106,6 +143,13 @@ class _DetailMahasiswaState extends State<DetailMahasiswa> {
                     Text('Perkembangan laporan', style: tema.textTheme.titleSmall),
                     const SizedBox(height: 8),
                     _Perkembangan(status: l.status),
+                    if (_vm.galatHapus != null) ...[
+                      const SizedBox(height: 16),
+                      Text(
+                        _vm.galatHapus!,
+                        style: TextStyle(color: tema.colorScheme.error),
+                      ),
+                    ],
                     if (_vm.gagal) ...[
                       const SizedBox(height: 16),
                       Text(

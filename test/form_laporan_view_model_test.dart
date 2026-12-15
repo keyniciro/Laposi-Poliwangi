@@ -8,6 +8,7 @@ import 'package:laposi_poliwangi/models/laporan.dart';
 class RepositoriPalsu implements RepositoriLaporan {
   LaporanBaru? terakhir;
   GalatHttp? lempar;
+  String? dihapus;
 
   static final contoh = Laporan(
     id: 'L1',
@@ -40,6 +41,12 @@ class RepositoriPalsu implements RepositoriLaporan {
     required StatusLaporan status,
     required String tanggapan,
   }) async => contoh;
+
+  @override
+  Future<void> hapus(String id) async {
+    if (lempar != null) throw lempar!;
+    dihapus = id;
+  }
 }
 
 void main() {

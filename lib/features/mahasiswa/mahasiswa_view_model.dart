@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../data/repositori_laporan.dart';
+import '../../data/tipe_data.dart';
 import '../../models/laporan.dart';
 
 /// State daftar "Laporan Saya".
@@ -50,7 +51,38 @@ class DetailMahasiswaViewModel extends ChangeNotifier {
   Laporan laporan;
   bool memuat = false;
   bool gagal = false;
+  bool menghapus = false;
+  String? galatHapus;
   bool _ditutup = false;
+
+  /// Hanya laporan yang masih menunggu boleh dihapus pemiliknya.
+  bool get bisaHapus => laporan.status == StatusLaporan.menunggu;
+
+  /// Mengembalikan true jika laporan terhapus.
+  Future<bool> hapus() async {
+    if (menghapus || !bisaHapus) return false;
+    menghapus = true;
+    galatHapus = null;
+    _kabari();
+    try {
+      await _repo.hapus(laporan.id);
+      return true;
+    } on GalatHttp catch (e) {
+      galatHapus = switch (e.kode) {
+        401 => null,
+        403 => 'Laporan yang sudah diproses tidak bisa dihapus.',
+        404 => 'Laporan sudah tidak ada.',
+        _ => 'Gagal menghapus laporan. Coba lagi.',
+      };
+      return false;
+    } catch (_) {
+      galatHapus = 'Gagal menghapus laporan. Coba lagi.';
+      return false;
+    } finally {
+      menghapus = false;
+      _kabari();
+    }
+  }
 
   Future<void> segarkan() async {
     if (memuat) return;

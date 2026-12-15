@@ -8,6 +8,7 @@ abstract interface class ServiceLaporan {
   Future<BarisMentah> detail(String id);
   Future<BarisMentah> kirim(BarisMentah isi);
   Future<BarisMentah> tanggapi(String id, BarisMentah isi);
+  Future<void> hapus(String id);
 }
 
 /// Pengganti sementara. Nanti: ServiceLaporanApi (modul 13) dengan kontrak sama.
@@ -49,4 +50,7 @@ class ServiceLaporanSimulasi implements ServiceLaporan {
   @override
   Future<BarisMentah> tanggapi(String id, BarisMentah isi) =>
       _lindungi(() => _server.tanggapi(token, id, isi));
+
+  @override
+  Future<void> hapus(String id) => _lindungi(() => _server.hapus(token, id));
 }

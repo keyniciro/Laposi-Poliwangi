@@ -138,6 +138,19 @@ class ServerSimulasi {
     return _salin(l);
   }
 
+  /// Hanya pemilik laporan, dan hanya selama status masih `menunggu`.
+  Future<void> hapus(String token, String id) async {
+    await _tunggu();
+    final p = _pengguna(token);
+    final l = _cari(id);
+    if (p['peran'] != 'mahasiswa' ||
+        l['pelaporId'] != p['id'] ||
+        l['status'] != 'menunggu') {
+      throw const GalatHttp(403);
+    }
+    _laporan.remove(l);
+  }
+
   // ---- bantuan internal ----
 
   BarisMentah _profilDari(String nama) {

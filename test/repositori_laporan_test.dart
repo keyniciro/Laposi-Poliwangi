@@ -42,6 +42,11 @@ class ServiceLaporanPalsu implements ServiceLaporan {
     terakhirDikirim = isi;
     return baris;
   }
+
+  String? dihapus;
+
+  @override
+  Future<void> hapus(String id) async => dihapus = id;
 }
 
 void main() {

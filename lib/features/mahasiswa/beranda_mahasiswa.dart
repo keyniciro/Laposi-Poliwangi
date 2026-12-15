@@ -49,15 +49,16 @@ class _BerandaMahasiswaState extends State<BerandaMahasiswa> {
     if (terkirim == true) _vm.muat();
   }
 
-  void _buka(int indeks) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
+  Future<void> _buka(int indeks) async {
+    final terhapus = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
         builder: (_) => DetailMahasiswa(
           repositori: widget.repositori,
           laporan: _vm.daftar[indeks],
         ),
       ),
     );
+    if (terhapus == true) _vm.muat();
   }
 
   @override
