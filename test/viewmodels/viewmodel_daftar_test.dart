@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laposi_poliwangi/data/repositori_laporan.dart';
-import 'package:laposi_poliwangi/data/tipe_data.dart';
-import 'package:laposi_poliwangi/features/admin/admin_view_model.dart';
-import 'package:laposi_poliwangi/features/mahasiswa/mahasiswa_view_model.dart';
+import 'package:laposi_poliwangi/data/repositories/repositori_laporan.dart';
+import 'package:laposi_poliwangi/models/tipe_data.dart';
+import 'package:laposi_poliwangi/viewmodels/admin_view_model.dart';
+import 'package:laposi_poliwangi/viewmodels/mahasiswa_view_model.dart';
 import 'package:laposi_poliwangi/models/laporan.dart';
 
 Laporan _lap(
@@ -103,14 +103,30 @@ void main() {
     setUp(() async {
       vm = AdminViewModel(
         RepositoriDaftarPalsu([
-          _lap('A', 'AC mati', StatusLaporan.menunggu, KategoriLaporan.rusak,
-              lokasi: 'Gedung GKT', hari: 1),
-          _lap('B', 'Kursi patah', StatusLaporan.diproses,
-              KategoriLaporan.dirusak,
-              lokasi: 'Lab', hari: 2),
-          _lap('C', 'Proyektor disalahgunakan', StatusLaporan.selesai,
-              KategoriLaporan.disalahgunakan,
-              lokasi: 'Aula', hari: 3),
+          _lap(
+            'A',
+            'AC mati',
+            StatusLaporan.menunggu,
+            KategoriLaporan.rusak,
+            lokasi: 'Gedung GKT',
+            hari: 1,
+          ),
+          _lap(
+            'B',
+            'Kursi patah',
+            StatusLaporan.diproses,
+            KategoriLaporan.dirusak,
+            lokasi: 'Lab',
+            hari: 2,
+          ),
+          _lap(
+            'C',
+            'Proyektor disalahgunakan',
+            StatusLaporan.selesai,
+            KategoriLaporan.disalahgunakan,
+            lokasi: 'Aula',
+            hari: 3,
+          ),
         ]),
       );
       await vm.muat();

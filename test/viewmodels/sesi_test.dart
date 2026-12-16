@@ -1,30 +1,36 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laposi_poliwangi/data/repositori_auth.dart';
-import 'package:laposi_poliwangi/data/server_simulasi.dart';
-import 'package:laposi_poliwangi/data/service_auth.dart';
-import 'package:laposi_poliwangi/features/auth/sesi_notifier.dart';
+import 'package:laposi_poliwangi/data/datasources/server_simulasi.dart';
+import 'package:laposi_poliwangi/data/datasources/service_auth.dart';
+import 'package:laposi_poliwangi/viewmodels/sesi_view_model.dart';
 import 'package:laposi_poliwangi/models/pengguna.dart';
 
-import 'palsu.dart';
+import 'package:laposi_poliwangi/data/repositories/repositori_auth_impl.dart';
 
-({SesiNotifier sesi, ServiceAmanPalsu aman, ServerSimulasi server}) rakit() {
+import '../palsu.dart';
+
+({SesiViewModel sesi, ServiceAmanPalsu aman, ServerSimulasi server}) rakit() {
   final server = ServerSimulasi(jeda: Duration.zero);
   final aman = ServiceAmanPalsu();
-  final sesi = SesiNotifier(RepositoriAuth(ServiceAuthSimulasi(server)), aman);
+  final sesi = SesiViewModel(
+    RepositoriAuthImpl(ServiceAuthSimulasi(server)),
+    aman,
+  );
   addTearDown(sesi.dispose);
   return (sesi: sesi, aman: aman, server: server);
 }
 
 void main() {
-  test('masuk benar: sesi aktif, peran terbaca, token di penyimpanan aman',
-      () async {
-    final r = rakit();
-    await r.sesi.pulihkan();
-    await r.sesi.masuk('mahasiswa', 'latihan');
-    expect(r.sesi.aktif, isTrue);
-    expect(r.sesi.pengguna!.peran == Peran.mahasiswa, isTrue);
-    expect(r.aman.isi[SesiNotifier.kunciToken], r.sesi.token);
-  });
+  test(
+    'masuk benar: sesi aktif, peran terbaca, token di penyimpanan aman',
+    () async {
+      final r = rakit();
+      await r.sesi.pulihkan();
+      await r.sesi.masuk('mahasiswa', 'latihan');
+      expect(r.sesi.aktif, isTrue);
+      expect(r.sesi.pengguna!.peran == Peran.mahasiswa, isTrue);
+      expect(r.aman.isi[SesiViewModel.kunciToken], r.sesi.token);
+    },
+  );
 
   test('masuk sebagai admin membawa peran admin', () async {
     final r = rakit();
@@ -41,23 +47,26 @@ void main() {
     expect(r.sesi.memuat, isFalse);
   });
 
-  test('token tersimpan yang berlaku memulihkan sesi beserta perannya',
-      () async {
-    final r = rakit();
-    final token = (await r.server.login('admin', 'latihan'))['token'] as String;
-    r.aman.isi[SesiNotifier.kunciToken] = token;
-    await r.sesi.pulihkan();
-    expect(r.sesi.memulihkan, isFalse);
-    expect(r.sesi.aktif, isTrue);
-    expect(r.sesi.pengguna!.peran == Peran.admin, isTrue);
-  });
+  test(
+    'token tersimpan yang berlaku memulihkan sesi beserta perannya',
+    () async {
+      final r = rakit();
+      final token =
+          (await r.server.login('admin', 'latihan'))['token'] as String;
+      r.aman.isi[SesiViewModel.kunciToken] = token;
+      await r.sesi.pulihkan();
+      expect(r.sesi.memulihkan, isFalse);
+      expect(r.sesi.aktif, isTrue);
+      expect(r.sesi.pengguna!.peran == Peran.admin, isTrue);
+    },
+  );
 
   test('token kedaluwarsa: dibersihkan dan pesan 401 tampil', () async {
     final r = rakit();
-    r.aman.isi[SesiNotifier.kunciToken] = 'tkn-basi';
+    r.aman.isi[SesiViewModel.kunciToken] = 'tkn-basi';
     await r.sesi.pulihkan();
     expect(r.sesi.aktif, isFalse);
-    expect(r.sesi.pesan, SesiNotifier.pesanSesiBerakhir);
+    expect(r.sesi.pesan, SesiViewModel.pesanSesiBerakhir);
     expect(r.aman.isi, isEmpty);
   });
 
@@ -75,8 +84,8 @@ void main() {
   test('akhiri dua kali tidak menimpa pesan pertama', () async {
     final r = rakit();
     await r.sesi.masuk('mahasiswa', 'latihan');
-    await r.sesi.akhiri(SesiNotifier.pesanSesiBerakhir);
+    await r.sesi.akhiri(SesiViewModel.pesanSesiBerakhir);
     await r.sesi.akhiri('Anda sudah keluar.');
-    expect(r.sesi.pesan, SesiNotifier.pesanSesiBerakhir);
+    expect(r.sesi.pesan, SesiViewModel.pesanSesiBerakhir);
   });
 }

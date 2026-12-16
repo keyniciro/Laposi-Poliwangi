@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laposi_poliwangi/data/repositori_laporan.dart';
-import 'package:laposi_poliwangi/data/tipe_data.dart';
-import 'package:laposi_poliwangi/features/mahasiswa/form_laporan_view_model.dart';
+import 'package:laposi_poliwangi/data/repositories/repositori_laporan.dart';
+import 'package:laposi_poliwangi/models/tipe_data.dart';
+import 'package:laposi_poliwangi/viewmodels/form_laporan_view_model.dart';
 import 'package:laposi_poliwangi/models/laporan.dart';
 
 /// Fake repositori: mencatat isian terakhir, bisa dibuat melempar galat.
@@ -68,14 +68,22 @@ void main() {
   test('tanpa detail, lokasi hanya nama gedung', () async {
     final repo = RepositoriPalsu();
     final vm = FormLaporanViewModel(repo)..setKategori(KategoriLaporan.dirusak);
-    await vm.kirim(judul: 'Kursi patah', deskripsi: 'Kursi kantin patah.', gedung: 'Kantin');
+    await vm.kirim(
+      judul: 'Kursi patah',
+      deskripsi: 'Kursi kantin patah.',
+      gedung: 'Kantin',
+    );
     expect(repo.terakhir!.lokasi, 'Kantin');
   });
 
   test('tanpa kategori, laporan tidak dikirim', () async {
     final repo = RepositoriPalsu();
     final vm = FormLaporanViewModel(repo);
-    final ok = await vm.kirim(judul: 'Judul', deskripsi: 'Deskripsi', gedung: 'Aula');
+    final ok = await vm.kirim(
+      judul: 'Judul',
+      deskripsi: 'Deskripsi',
+      gedung: 'Aula',
+    );
     expect(ok, isFalse);
     expect(repo.terakhir, isNull);
     expect(vm.galat, isNotNull);
@@ -84,7 +92,11 @@ void main() {
   test('isian ditolak server (422) menampilkan pesan galat', () async {
     final repo = RepositoriPalsu()..lempar = const GalatHttp(422);
     final vm = FormLaporanViewModel(repo)..setKategori(KategoriLaporan.rusak);
-    final ok = await vm.kirim(judul: 'Judul', deskripsi: 'Deskripsi', gedung: 'Aula');
+    final ok = await vm.kirim(
+      judul: 'Judul',
+      deskripsi: 'Deskripsi',
+      gedung: 'Aula',
+    );
     expect(ok, isFalse);
     expect(vm.galat, isNotNull);
     expect(vm.mengirim, isFalse);
@@ -93,7 +105,11 @@ void main() {
   test('sesi berakhir (401) tidak menampilkan pesan galat di form', () async {
     final repo = RepositoriPalsu()..lempar = const GalatHttp(401);
     final vm = FormLaporanViewModel(repo)..setKategori(KategoriLaporan.rusak);
-    final ok = await vm.kirim(judul: 'Judul', deskripsi: 'Deskripsi', gedung: 'Aula');
+    final ok = await vm.kirim(
+      judul: 'Judul',
+      deskripsi: 'Deskripsi',
+      gedung: 'Aula',
+    );
     expect(ok, isFalse);
     expect(vm.galat, isNull);
   });
