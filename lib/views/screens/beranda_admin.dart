@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 
-import '../../data/repositori_laporan.dart';
+import '../../viewmodels/pabrik_view_model.dart';
 import '../../models/laporan.dart';
 import '../../models/pengguna.dart';
-import 'admin_view_model.dart';
+import '../../viewmodels/admin_view_model.dart';
 import 'detail_laporan_admin.dart';
 
 class BerandaAdmin extends StatefulWidget {
   final Pengguna pengguna;
-  final RepositoriLaporan repositori;
+  final PabrikViewModel pabrik;
   final VoidCallback onKeluar;
 
   const BerandaAdmin({
     super.key,
     required this.pengguna,
-    required this.repositori,
+    required this.pabrik,
     required this.onKeluar,
   });
 
@@ -23,7 +23,7 @@ class BerandaAdmin extends StatefulWidget {
 }
 
 class _BerandaAdminState extends State<BerandaAdmin> {
-  late final AdminViewModel _vm = AdminViewModel(widget.repositori);
+  late final AdminViewModel _vm = widget.pabrik.admin();
   final _pencarian = TextEditingController();
   int _tab = 0;
 
@@ -190,9 +190,7 @@ class _BerandaAdminState extends State<BerandaAdmin> {
           alignment: Alignment.centerRight,
           child: TextButton.icon(
             icon: const Icon(Icons.swap_vert),
-            label: Text(
-              _vm.terlamaDulu ? 'Terlama dulu' : 'Terbaru dulu',
-            ),
+            label: Text(_vm.terlamaDulu ? 'Terlama dulu' : 'Terbaru dulu'),
             onPressed: _vm.balikUrutan,
           ),
         ),

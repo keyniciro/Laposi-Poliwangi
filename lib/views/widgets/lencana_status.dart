@@ -18,7 +18,10 @@ class LencanaStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (Color latar, Color teks) = switch (status) {
-      StatusLaporan.menunggu => (Colors.orange.shade100, Colors.orange.shade900),
+      StatusLaporan.menunggu => (
+        Colors.orange.shade100,
+        Colors.orange.shade900,
+      ),
       StatusLaporan.diproses => (Colors.blue.shade100, Colors.blue.shade900),
       StatusLaporan.selesai => (Colors.green.shade100, Colors.green.shade900),
       StatusLaporan.ditolak => (Colors.red.shade100, Colors.red.shade900),

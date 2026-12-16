@@ -1,4 +1,4 @@
-﻿# AI Usage Log – Kelompok (isi nama kelompok)
+# AI Usage Log – Kelompok (isi nama kelompok)
 
 ## Intan Ayudya – Bagian B (sisi mahasiswa) dan integrasi API
 
@@ -17,6 +17,8 @@
 | 6 | 15-12 | Claude | Tambah fitur hapus laporan (aplikasi, test, dan rute API) | Sebagian | Hanya laporan berstatus menunggu milik sendiri yang bisa dihapus. Saya menjalankan flutter test (hasilnya lulus), menempel rute di index.php, setelah saya coba di tampilan web untuk menghapusnya, saya memeriksa barisnya, dan benar hilang di tabel reports.  |
 
 | 7 | 15-12 | Claude | Tambah test MahasiswaViewModel dan AdminViewModel | Ya | Saya menjalankan flutter test (64 lulus)|
+
+| 8 | 16-12 | Claude | Rombak struktur proyek ke MVVM sesuai lembar penugasan | (isi) | AI memindahkan file, membuat FakeRepository, memindahkan validasi ke ViewModel, dan menambah test. (isi perubahan/pemeriksaan saya) |
 
 ## Refleksi singkat
 

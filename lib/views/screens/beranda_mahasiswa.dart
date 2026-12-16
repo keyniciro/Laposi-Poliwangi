@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 
-import '../../data/repositori_laporan.dart';
+import '../../viewmodels/pabrik_view_model.dart';
 import '../../models/pengguna.dart';
 import 'detail_mahasiswa.dart';
 import 'form_laporan.dart';
-import 'lencana_status.dart';
-import 'mahasiswa_view_model.dart';
+import '../widgets/lencana_status.dart';
+import '../../viewmodels/mahasiswa_view_model.dart';
 
 /// Bagian B. Daftar "Laporan Saya", tombol buat laporan, dan detail.
 /// Tanda tangan konstruktor sama dengan yang dipanggil GerbangSesi.
 class BerandaMahasiswa extends StatefulWidget {
   final Pengguna pengguna;
-  final RepositoriLaporan repositori;
+  final PabrikViewModel pabrik;
   final VoidCallback onKeluar;
 
   const BerandaMahasiswa({
     super.key,
     required this.pengguna,
-    required this.repositori,
+    required this.pabrik,
     required this.onKeluar,
   });
 
@@ -26,7 +26,7 @@ class BerandaMahasiswa extends StatefulWidget {
 }
 
 class _BerandaMahasiswaState extends State<BerandaMahasiswa> {
-  late final MahasiswaViewModel _vm = MahasiswaViewModel(widget.repositori);
+  late final MahasiswaViewModel _vm = widget.pabrik.daftarSaya();
 
   @override
   void initState() {
@@ -42,9 +42,7 @@ class _BerandaMahasiswaState extends State<BerandaMahasiswa> {
 
   Future<void> _buatBaru() async {
     final terkirim = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(
-        builder: (_) => FormLaporan(repositori: widget.repositori),
-      ),
+      MaterialPageRoute(builder: (_) => FormLaporan(pabrik: widget.pabrik)),
     );
     if (terkirim == true) _vm.muat();
   }
@@ -52,10 +50,8 @@ class _BerandaMahasiswaState extends State<BerandaMahasiswa> {
   Future<void> _buka(int indeks) async {
     final terhapus = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) => DetailMahasiswa(
-          repositori: widget.repositori,
-          laporan: _vm.daftar[indeks],
-        ),
+        builder: (_) =>
+            DetailMahasiswa(pabrik: widget.pabrik, laporan: _vm.daftar[indeks]),
       ),
     );
     if (terhapus == true) _vm.muat();

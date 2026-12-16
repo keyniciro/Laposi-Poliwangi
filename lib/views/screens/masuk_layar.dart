@@ -38,7 +38,9 @@ class MasukLayar extends StatelessWidget {
             controller: nama,
             textInputAction: TextInputAction.next,
             decoration: InputDecoration(
-              labelText: onDaftar != null ? 'NIM / NIP atau email' : 'Nama pengguna',
+              labelText: onDaftar != null
+                  ? 'NIM / NIP atau email'
+                  : 'Nama pengguna',
             ),
           ),
           const SizedBox(height: 12),
@@ -69,7 +71,9 @@ class MasukLayar extends StatelessWidget {
             )
           else ...[
             const SizedBox(height: 24),
-            const Text('Akun latihan: mahasiswa / sari / admin. Sandi: latihan'),
+            const Text(
+              'Akun latihan: mahasiswa / sari / admin. Sandi: latihan',
+            ),
           ],
         ],
       ),

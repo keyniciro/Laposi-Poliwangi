@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../viewmodels/sesi_view_model.dart';
+
 /// Form pendaftaran akun mahasiswa. Pemanggil ([GerbangSesi]) yang menghubungi
 /// server; fungsi [onDaftar] mengembalikan pesan galat, atau null bila berhasil
 /// (layar ini ditutup oleh pemanggil setelah berhasil masuk).
@@ -36,24 +38,6 @@ class _DaftarLayarState extends State<DaftarLayar> {
     _sandi.dispose();
     _ulang.dispose();
     super.dispose();
-  }
-
-  String? _wajib(String? v) =>
-      (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null;
-
-  String? _cekEmail(String? v) {
-    final t = v?.trim() ?? '';
-    if (t.isEmpty) return 'Wajib diisi';
-    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(t)) {
-      return 'Format email tidak valid';
-    }
-    return null;
-  }
-
-  String? _cekSandi(String? v) {
-    if (v == null || v.isEmpty) return 'Wajib diisi';
-    if (v.length < 6) return 'Minimal 6 karakter';
-    return null;
   }
 
   String? _cekUlang(String? v) =>
@@ -93,14 +77,14 @@ class _DaftarLayarState extends State<DaftarLayar> {
               controller: _nama,
               textInputAction: TextInputAction.next,
               decoration: const InputDecoration(labelText: 'Nama lengkap'),
-              validator: _wajib,
+              validator: SesiViewModel.validasiWajib,
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _nimNip,
               textInputAction: TextInputAction.next,
               decoration: const InputDecoration(labelText: 'NIM'),
-              validator: _wajib,
+              validator: SesiViewModel.validasiWajib,
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -108,7 +92,7 @@ class _DaftarLayarState extends State<DaftarLayar> {
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
               decoration: const InputDecoration(labelText: 'Email'),
-              validator: _cekEmail,
+              validator: SesiViewModel.validasiEmail,
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -118,15 +102,13 @@ class _DaftarLayarState extends State<DaftarLayar> {
               decoration: const InputDecoration(
                 labelText: 'Kata sandi (minimal 6 karakter)',
               ),
-              validator: _cekSandi,
+              validator: SesiViewModel.validasiSandi,
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _ulang,
               obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'Ulangi kata sandi',
-              ),
+              decoration: const InputDecoration(labelText: 'Ulangi kata sandi'),
               validator: _cekUlang,
               onFieldSubmitted: (_) => _kirim(),
             ),

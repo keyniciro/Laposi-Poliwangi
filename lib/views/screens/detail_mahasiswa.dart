@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../data/repositori_laporan.dart';
+import '../../viewmodels/pabrik_view_model.dart';
 import '../../models/laporan.dart';
-import 'foto_laporan.dart';
-import 'lencana_status.dart';
-import 'mahasiswa_view_model.dart';
+import '../widgets/foto_laporan.dart';
+import '../widgets/lencana_status.dart';
+import '../../viewmodels/mahasiswa_view_model.dart';
 
 String _tanggal(DateTime d) {
   String dua(int n) => n.toString().padLeft(2, '0');
@@ -16,11 +16,11 @@ String _tanggal(DateTime d) {
 class DetailMahasiswa extends StatefulWidget {
   const DetailMahasiswa({
     super.key,
-    required this.repositori,
+    required this.pabrik,
     required this.laporan,
   });
 
-  final RepositoriLaporan repositori;
+  final PabrikViewModel pabrik;
   final Laporan laporan;
 
   @override
@@ -28,8 +28,7 @@ class DetailMahasiswa extends StatefulWidget {
 }
 
 class _DetailMahasiswaState extends State<DetailMahasiswa> {
-  late final DetailMahasiswaViewModel _vm = DetailMahasiswaViewModel(
-    widget.repositori,
+  late final DetailMahasiswaViewModel _vm = widget.pabrik.detail(
     widget.laporan,
   );
 
@@ -110,14 +109,20 @@ class _DetailMahasiswaState extends State<DetailMahasiswa> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
-                          child: Text(l.judul, style: tema.textTheme.titleLarge),
+                          child: Text(
+                            l.judul,
+                            style: tema.textTheme.titleLarge,
+                          ),
                         ),
                         const SizedBox(width: 8),
                         LencanaStatus(status: l.status),
                       ],
                     ),
                     const SizedBox(height: 12),
-                    _Baris(ikon: Icons.category_outlined, teks: l.kategori.label),
+                    _Baris(
+                      ikon: Icons.category_outlined,
+                      teks: l.kategori.label,
+                    ),
                     _Baris(ikon: Icons.place_outlined, teks: l.lokasi),
                     _Baris(ikon: Icons.schedule, teks: _tanggal(l.dibuat)),
                     const Divider(height: 32),
@@ -140,7 +145,10 @@ class _DetailMahasiswaState extends State<DetailMahasiswa> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Text('Perkembangan laporan', style: tema.textTheme.titleSmall),
+                    Text(
+                      'Perkembangan laporan',
+                      style: tema.textTheme.titleSmall,
+                    ),
                     const SizedBox(height: 8),
                     _Perkembangan(status: l.status),
                     if (_vm.galatHapus != null) ...[
@@ -222,7 +230,9 @@ class _Perkembangan extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  i <= tahap ? Icons.check_circle : Icons.radio_button_unchecked,
+                  i <= tahap
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
                   color: i > tahap
                       ? pudar
                       : (ditolak && i == 2 ? Colors.red : Colors.green),
@@ -231,7 +241,9 @@ class _Perkembangan extends StatelessWidget {
                 Text(
                   langkah[i],
                   style: TextStyle(
-                    fontWeight: i == tahap ? FontWeight.w600 : FontWeight.normal,
+                    fontWeight: i == tahap
+                        ? FontWeight.w600
+                        : FontWeight.normal,
                     color: i > tahap ? pudar : null,
                   ),
                 ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../models/laporan.dart';
-import 'admin_view_model.dart';
+import '../../viewmodels/admin_view_model.dart';
 
 class DetailLaporanAdmin extends StatefulWidget {
   const DetailLaporanAdmin({super.key, required this.vm, required this.id});
@@ -104,16 +104,12 @@ class _DetailLaporanAdminState extends State<DetailLaporanAdmin> {
             minLines: 3,
             maxLines: 5,
             decoration: const InputDecoration(labelText: 'Tanggapan'),
-            validator: (v) => v == null || v.trim().isEmpty
-                ? 'Tanggapan wajib diisi.'
-                : null,
+            validator: AdminViewModel.validasiTanggapan,
           ),
           const SizedBox(height: 12),
           FilledButton(
             onPressed: widget.vm.mengirim ? null : _kirim,
-            child: Text(
-              widget.vm.mengirim ? 'Menyimpan…' : 'Simpan tanggapan',
-            ),
+            child: Text(widget.vm.mengirim ? 'Menyimpan…' : 'Simpan tanggapan'),
           ),
         ],
       ),

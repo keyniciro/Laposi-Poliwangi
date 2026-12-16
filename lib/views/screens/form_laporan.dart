@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../data/repositori_laporan.dart';
+import '../../viewmodels/pabrik_view_model.dart';
 import '../../models/laporan.dart';
-import 'foto_laporan.dart';
-import 'form_laporan_view_model.dart';
+import '../widgets/foto_laporan.dart';
+import '../../viewmodels/form_laporan_view_model.dart';
 
 /// Form membuat laporan. Menutup dengan hasil `true` jika laporan terkirim.
 class FormLaporan extends StatefulWidget {
-  const FormLaporan({super.key, required this.repositori});
+  const FormLaporan({super.key, required this.pabrik});
 
-  final RepositoriLaporan repositori;
+  final PabrikViewModel pabrik;
 
   @override
   State<FormLaporan> createState() => _FormLaporanState();
@@ -23,9 +23,7 @@ class _FormLaporanState extends State<FormLaporan> {
   final _gedung = TextEditingController();
   final _gedungFokus = FocusNode();
   final _detail = TextEditingController();
-  late final FormLaporanViewModel _vm = FormLaporanViewModel(
-    widget.repositori,
-  );
+  late final FormLaporanViewModel _vm = widget.pabrik.form();
 
   @override
   void dispose() {
@@ -71,14 +69,12 @@ class _FormLaporanState extends State<FormLaporan> {
     );
     if (!mounted) return;
     if (berhasil) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Laporan terkirim.')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Laporan terkirim.')));
       Navigator.of(context).pop(true);
     } else if (_vm.galat != null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_vm.galat!)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_vm.galat!)));
     }
   }
 
@@ -101,12 +97,7 @@ class _FormLaporanState extends State<FormLaporan> {
                     border: OutlineInputBorder(),
                   ),
                   textInputAction: TextInputAction.next,
-                  validator: (v) {
-                    final t = v?.trim() ?? '';
-                    if (t.isEmpty) return 'Judul wajib diisi';
-                    if (t.length < 5) return 'Judul minimal 5 karakter';
-                    return null;
-                  },
+                  validator: FormLaporanViewModel.validasiJudul,
                 ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<KategoriLaporan>(
@@ -146,12 +137,7 @@ class _FormLaporanState extends State<FormLaporan> {
                         border: OutlineInputBorder(),
                       ),
                       textInputAction: TextInputAction.next,
-                      validator: (v) {
-                        final t = v?.trim() ?? '';
-                        if (t.isEmpty) return 'Gedung / area wajib diisi';
-                        if (t.length > 100) return 'Maksimal 100 karakter';
-                        return null;
-                      },
+                      validator: FormLaporanViewModel.validasiGedung,
                     );
                   },
                 ),
@@ -164,9 +150,7 @@ class _FormLaporanState extends State<FormLaporan> {
                     border: OutlineInputBorder(),
                   ),
                   textInputAction: TextInputAction.next,
-                  validator: (v) => (v != null && v.trim().length > 100)
-                      ? 'Maksimal 100 karakter'
-                      : null,
+                  validator: FormLaporanViewModel.validasiDetail,
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
@@ -177,12 +161,7 @@ class _FormLaporanState extends State<FormLaporan> {
                     border: OutlineInputBorder(),
                   ),
                   maxLines: 5,
-                  validator: (v) {
-                    final t = v?.trim() ?? '';
-                    if (t.isEmpty) return 'Deskripsi wajib diisi';
-                    if (t.length < 15) return 'Jelaskan minimal 15 karakter';
-                    return null;
-                  },
+                  validator: FormLaporanViewModel.validasiDeskripsi,
                 ),
                 const SizedBox(height: 16),
                 _BagianFoto(
@@ -194,7 +173,9 @@ class _FormLaporanState extends State<FormLaporan> {
                   const SizedBox(height: 8),
                   Text(
                     _vm.galat!,
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
                 ],
                 const SizedBox(height: 24),

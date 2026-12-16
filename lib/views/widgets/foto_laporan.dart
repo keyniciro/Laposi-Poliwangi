@@ -5,12 +5,7 @@ import 'package:flutter/material.dart';
 /// Menampilkan foto dari path berkas lokal, atau dari URL (http/blob) bila
 /// nanti server menyimpan foto. Path blob: dipakai saat aplikasi jalan di web.
 class FotoLaporan extends StatelessWidget {
-  const FotoLaporan({
-    super.key,
-    required this.sumber,
-    this.lebar,
-    this.tinggi,
-  });
+  const FotoLaporan({super.key, required this.sumber, this.lebar, this.tinggi});
 
   final String sumber;
   final double? lebar;

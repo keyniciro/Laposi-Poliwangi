@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laposi_poliwangi/data/repositori_laporan.dart';
-import 'package:laposi_poliwangi/data/server_simulasi.dart';
-import 'package:laposi_poliwangi/data/service_laporan.dart';
-import 'package:laposi_poliwangi/data/tipe_data.dart';
-import 'package:laposi_poliwangi/features/auth/gerbang_sesi.dart';
-import 'package:laposi_poliwangi/features/mahasiswa/mahasiswa_view_model.dart';
+import 'package:laposi_poliwangi/data/repositories/repositori_laporan.dart';
+import 'package:laposi_poliwangi/data/datasources/server_simulasi.dart';
+import 'package:laposi_poliwangi/data/datasources/service_laporan.dart';
+import 'package:laposi_poliwangi/models/tipe_data.dart';
+import 'package:laposi_poliwangi/main.dart';
+import 'package:laposi_poliwangi/viewmodels/mahasiswa_view_model.dart';
 import 'package:laposi_poliwangi/models/laporan.dart';
 
-import 'palsu.dart';
+import '../palsu.dart';
 
 Laporan _lap(
   String id,
@@ -129,16 +129,18 @@ void main() {
       expect(repo.data, isEmpty);
     });
 
-    test('laporan diproses: tidak bisa dihapus dan repositori tidak dipanggil',
-        () async {
-      final repo = RepositoriDaftarPalsu([
-        _lap('A', 'Satu', StatusLaporan.diproses, KategoriLaporan.rusak),
-      ]);
-      final vm = DetailMahasiswaViewModel(repo, repo.data.first);
-      expect(vm.bisaHapus, isFalse);
-      expect(await vm.hapus(), isFalse);
-      expect(repo.data, hasLength(1));
-    });
+    test(
+      'laporan diproses: tidak bisa dihapus dan repositori tidak dipanggil',
+      () async {
+        final repo = RepositoriDaftarPalsu([
+          _lap('A', 'Satu', StatusLaporan.diproses, KategoriLaporan.rusak),
+        ]);
+        final vm = DetailMahasiswaViewModel(repo, repo.data.first);
+        expect(vm.bisaHapus, isFalse);
+        expect(await vm.hapus(), isFalse);
+        expect(repo.data, hasLength(1));
+      },
+    );
 
     test('403 dari server menjadi pesan galat', () async {
       final repo = RepositoriDaftarPalsu([
@@ -161,9 +163,8 @@ void main() {
   });
 
   group('Widget: hapus laporan', () {
-    Widget buka(ServerSimulasi server) => MaterialApp(
-      home: GerbangSesi(aman: ServiceAmanPalsu(), server: server),
-    );
+    Widget buka(ServerSimulasi server) =>
+        AplikasiLapor(aman: ServiceAmanPalsu(), server: server);
 
     Future<void> masukBudi(WidgetTester tester) async {
       await tester.enterText(find.byType(TextField).at(0), 'mahasiswa');
@@ -172,8 +173,9 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('laporan menunggu bisa dihapus dan hilang dari daftar',
-        (tester) async {
+    testWidgets('laporan menunggu bisa dihapus dan hilang dari daftar', (
+      tester,
+    ) async {
       await tester.pumpWidget(buka(ServerSimulasi(jeda: Duration.zero)));
       await tester.pumpAndSettle();
       await masukBudi(tester);
