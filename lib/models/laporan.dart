@@ -1,3 +1,5 @@
+import 'tipe_data.dart';
+
 enum KategoriLaporan {
   rusak('Rusak'),
   dirusak('Dirusak'),
@@ -49,6 +51,34 @@ class Laporan {
     this.tanggapanAdmin,
   });
 
+  factory Laporan.fromMap(BarisMentah b) => Laporan(
+    id: b['id'] as String,
+    judul: b['judul'] as String,
+    deskripsi: b['deskripsi'] as String,
+    kategori: KategoriLaporan.values.byName(b['kategori'] as String),
+    lokasi: b['lokasi'] as String,
+    fotoPath: b['fotoPath'] as String?,
+    status: StatusLaporan.values.byName(b['status'] as String),
+    tanggapanAdmin: b['tanggapanAdmin'] as String?,
+    pelaporId: b['pelaporId'] as String,
+    pelaporNama: b['pelaporNama'] as String,
+    dibuat: DateTime.parse(b['dibuat'] as String),
+  );
+
+  BarisMentah toMap() => {
+    'id': id,
+    'judul': judul,
+    'deskripsi': deskripsi,
+    'kategori': kategori.name,
+    'lokasi': lokasi,
+    'fotoPath': fotoPath,
+    'status': status.name,
+    'tanggapanAdmin': tanggapanAdmin,
+    'pelaporId': pelaporId,
+    'pelaporNama': pelaporNama,
+    'dibuat': dibuat.toIso8601String(),
+  };
+
   Laporan copyWith({StatusLaporan? status, String? tanggapanAdmin}) => Laporan(
     id: id,
     judul: judul,
@@ -80,4 +110,12 @@ class LaporanBaru {
     required this.lokasi,
     this.fotoPath,
   });
+
+  BarisMentah toMap() => {
+    'judul': judul,
+    'deskripsi': deskripsi,
+    'kategori': kategori.name,
+    'lokasi': lokasi,
+    'fotoPath': fotoPath,
+  };
 }

@@ -1,21 +1,20 @@
-<<<<<<< HEAD
-# laposi_poliwangi
+# Lapor Fasilitas Kampus (Laposi Poliwangi)
 
-A new Flutter project.
+## Anggota dan peran
+| Nama | Peran MVVM | Folder |
+|---|---|---|
+| (isi) | Model & Data | lib/models, lib/data, test/repositories |
+| (isi) | ViewModel | lib/viewmodels, lib/main.dart, test/viewmodels |
+| (isi) | View | lib/views, lib/core, test/widgets |
 
-## Getting Started
+## Menjalankan
+1. Impor database/laposi_poliwangi.sql dan database/tambahan_api_tokens.sql.
+2. Pasang folder api/ di server lokal (ServBay), salin config.example.php menjadi config.php.
+3. `flutter pub get`
+4. `flutter run -d edge --dart-define=API_URL=http://laposi-api.servbay.demo/index.php`
 
-This project is a starting point for a Flutter application.
+## Test
+`flutter test`
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-=======
-# Laposi-Poliwangi
->>>>>>> 5560fdc1eb8d60dc4a6c2b8639065cb6153bebb7
+## Screenshot
+(tambahkan gambar aplikasi di sini)
