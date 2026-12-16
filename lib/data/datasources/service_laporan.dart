@@ -1,5 +1,5 @@
 import 'server_simulasi.dart';
-import 'tipe_data.dart';
+import '../../models/tipe_data.dart';
 
 /// Service laporan: data mentah, tanpa state, tidak mengenal `Laporan`.
 abstract interface class ServiceLaporan {

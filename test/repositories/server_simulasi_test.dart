@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laposi_poliwangi/data/server_simulasi.dart';
+import 'package:laposi_poliwangi/data/datasources/server_simulasi.dart';
 
-import 'palsu.dart';
+import '../palsu.dart';
 
 Future<String> masukSebagai(ServerSimulasi s, String nama) async =>
     (await s.login(nama, 'latihan'))['token'] as String;
@@ -97,25 +97,27 @@ void main() {
     expect(hasil['tanggapanAdmin'], 'Teknisi dijadwalkan besok.');
   });
 
-  test('tanggapi: mahasiswa 403, status menunggu atau tanggapan kosong 422',
-      () async {
-    final m = await masukSebagai(server, 'mahasiswa');
-    final a = await masukSebagai(server, 'admin');
-    final isi = {'status': 'selesai', 'tanggapan': 'ok'};
-    expect(await kodeGalat(() => server.tanggapi(m, 'L001', isi)), 403);
-    expect(
-      await kodeGalat(
-        () => server.tanggapi(a, 'L001', {...isi, 'status': 'menunggu'}),
-      ),
-      422,
-    );
-    expect(
-      await kodeGalat(
-        () => server.tanggapi(a, 'L001', {...isi, 'tanggapan': ' '}),
-      ),
-      422,
-    );
-  });
+  test(
+    'tanggapi: mahasiswa 403, status menunggu atau tanggapan kosong 422',
+    () async {
+      final m = await masukSebagai(server, 'mahasiswa');
+      final a = await masukSebagai(server, 'admin');
+      final isi = {'status': 'selesai', 'tanggapan': 'ok'};
+      expect(await kodeGalat(() => server.tanggapi(m, 'L001', isi)), 403);
+      expect(
+        await kodeGalat(
+          () => server.tanggapi(a, 'L001', {...isi, 'status': 'menunggu'}),
+        ),
+        422,
+      );
+      expect(
+        await kodeGalat(
+          () => server.tanggapi(a, 'L001', {...isi, 'tanggapan': ' '}),
+        ),
+        422,
+      );
+    },
+  );
 
   test('logout dan akhiriSemuaSesi mencabut token (401)', () async {
     final t = await masukSebagai(server, 'mahasiswa');

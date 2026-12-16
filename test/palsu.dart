@@ -1,5 +1,5 @@
-import 'package:laposi_poliwangi/data/service_aman.dart';
-import 'package:laposi_poliwangi/data/tipe_data.dart';
+import 'package:laposi_poliwangi/data/datasources/service_aman.dart';
+import 'package:laposi_poliwangi/models/tipe_data.dart';
 
 /// Fake penyimpanan aman: peta dalam memori.
 class ServiceAmanPalsu implements ServiceAman {

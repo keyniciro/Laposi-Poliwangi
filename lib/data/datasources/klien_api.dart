@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'konfigurasi_api.dart';
-import 'tipe_data.dart';
+import '../../models/tipe_data.dart';
 
 /// Satu-satunya tempat yang berbicara HTTP dengan API. Jawaban non-2xx
 /// diubah menjadi [GalatHttp] agar kontrak Service/Repository tidak berubah.
@@ -24,9 +24,8 @@ class KlienApi {
     Map<String, String>? query,
     Object? isi,
   }) async {
-    final uri = Uri.parse(_alamat).replace(
-      queryParameters: {'r': rute, ...?query},
-    );
+    final uri = Uri.parse(_alamat)
+        .replace(queryParameters: {'r': rute, ...?query});
     final permintaan = http.Request(metode, uri)
       ..headers['Accept'] = 'application/json';
     if (token != null) permintaan.headers['Authorization'] = 'Bearer $token';

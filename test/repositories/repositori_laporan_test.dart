@@ -1,11 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laposi_poliwangi/data/repositori_laporan.dart';
-import 'package:laposi_poliwangi/data/server_simulasi.dart';
-import 'package:laposi_poliwangi/data/service_laporan.dart';
-import 'package:laposi_poliwangi/data/tipe_data.dart';
+import 'package:laposi_poliwangi/data/repositories/repositori_laporan.dart';
+import 'package:laposi_poliwangi/data/datasources/server_simulasi.dart';
+import 'package:laposi_poliwangi/data/datasources/service_laporan.dart';
+import 'package:laposi_poliwangi/models/tipe_data.dart';
 import 'package:laposi_poliwangi/models/laporan.dart';
 
-import 'palsu.dart';
+import 'package:laposi_poliwangi/data/repositories/repositori_laporan_impl.dart';
+
+import '../palsu.dart';
 
 /// Fake Service: baris mentah dan isian terakhir diatur/diperiksa oleh uji.
 class ServiceLaporanPalsu implements ServiceLaporan {
@@ -77,66 +79,73 @@ void main() {
 
   test('tanggapi mengirim status dan tanggapan', () async {
     final fake = ServiceLaporanPalsu();
-    await RepositoriLaporanImpl(fake).tanggapi(
-      'L1',
-      status: StatusLaporan.selesai,
-      tanggapan: 'Beres',
-    );
+    await RepositoriLaporanImpl(fake)
+        .tanggapi('L1', status: StatusLaporan.selesai, tanggapan: 'Beres');
     expect(fake.terakhirDikirim!['status'], 'selesai');
     expect(fake.terakhirDikirim!['tanggapan'], 'Beres');
   });
 
-  test('jawaban 401 memanggil sesiDitolak sekali dan galat diteruskan',
-      () async {
+  test(
+    'jawaban 401 memanggil sesiDitolak sekali dan galat diteruskan',
+    () async {
+      final server = ServerSimulasi(jeda: Duration.zero);
+      var dipanggil = 0;
+      final repo = RepositoriLaporanImpl(
+        ServiceLaporanSimulasi(
+          server,
+          token: 'tkn-basi',
+          sesiDitolak: () => dipanggil++,
+        ),
+      );
+      expect(await kodeGalat(() => repo.ambilMilikSaya()), 401);
+      expect(dipanggil, 1);
+    },
+  );
+
+  test('403 tidak mengakhiri sesi', () async {
     final server = ServerSimulasi(jeda: Duration.zero);
+    final token =
+        (await server.login('mahasiswa', 'latihan'))['token'] as String;
     var dipanggil = 0;
     final repo = RepositoriLaporanImpl(
       ServiceLaporanSimulasi(
         server,
-        token: 'tkn-basi',
+        token: token,
         sesiDitolak: () => dipanggil++,
       ),
-    );
-    expect(await kodeGalat(() => repo.ambilMilikSaya()), 401);
-    expect(dipanggil, 1);
-  });
-
-  test('403 tidak mengakhiri sesi', () async {
-    final server = ServerSimulasi(jeda: Duration.zero);
-    final token = (await server.login('mahasiswa', 'latihan'))['token'] as String;
-    var dipanggil = 0;
-    final repo = RepositoriLaporanImpl(
-      ServiceLaporanSimulasi(server, token: token, sesiDitolak: () => dipanggil++),
     );
     expect(await kodeGalat(() => repo.ambilSemua()), 403);
     expect(dipanggil, 0);
   });
 
-  test('alur utuh: mahasiswa buat, admin tanggapi, mahasiswa melihat', () async {
-    final server = ServerSimulasi(jeda: Duration.zero);
-    Future<RepositoriLaporan> repoUntuk(String nama) async {
-      final t = (await server.login(nama, 'latihan'))['token'] as String;
-      return RepositoriLaporanImpl(ServiceLaporanSimulasi(server, token: t));
-    }
+  test(
+    'alur utuh: mahasiswa buat, admin tanggapi, mahasiswa melihat',
+    () async {
+      final server = ServerSimulasi(jeda: Duration.zero);
+      Future<RepositoriLaporan> repoUntuk(String nama) async {
+        final t = (await server.login(nama, 'latihan'))['token'] as String;
+        return RepositoriLaporanImpl(ServiceLaporanSimulasi(server, token: t));
+      }
 
-    final mhs = await repoUntuk('mahasiswa');
-    final admin = await repoUntuk('admin');
-    final dibuat = await mhs.buat(
-      const LaporanBaru(
-        judul: 'Pintu macet',
-        deskripsi: 'Pintu lab macet.',
-        kategori: KategoriLaporan.rusak,
-        lokasi: 'Lab 1',
-      ),
-    );
-    expect(dibuat.status == StatusLaporan.menunggu, isTrue);
-    await admin.tanggapi(
-      dibuat.id,
-      status: StatusLaporan.selesai,
-      tanggapan: 'Engsel sudah diganti.',
-    );
-    final lihat = await mhs.ambilDetail(dibuat.id);
-    expect(lihat.status == StatusLaporan.selesai, isTrue);
-    expect(lihat.tanggapanAdmin, 'Engsel sudah diganti.');
-  });
+      final mhs = await repoUntuk('mahasiswa');
+      final admin = await repoUntuk('admin');
+      final dibuat = await mhs.buat(
+        const LaporanBaru(
+          judul: 'Pintu macet',
+          deskripsi: 'Pintu lab macet.',
+          kategori: KategoriLaporan.rusak,
+          lokasi: 'Lab 1',
+        ),
+      );
+      expect(dibuat.status == StatusLaporan.menunggu, isTrue);
+      await admin.tanggapi(
+        dibuat.id,
+        status: StatusLaporan.selesai,
+        tanggapan: 'Engsel sudah diganti.',
+      );
+      final lihat = await mhs.ambilDetail(dibuat.id);
+      expect(lihat.status == StatusLaporan.selesai, isTrue);
+      expect(lihat.tanggapanAdmin, 'Engsel sudah diganti.');
+    },
+  );
 }

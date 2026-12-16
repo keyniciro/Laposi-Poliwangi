@@ -1,4 +1,4 @@
-import 'tipe_data.dart';
+import '../../models/tipe_data.dart';
 
 /// Server tiruan di dalam aplikasi (pola ServerLatihan pada modul 13/14).
 ///
@@ -179,8 +179,10 @@ class ServerSimulasi {
 
   BarisMentah _salin(BarisMentah l) => Map<String, Object?>.of(l);
 
-  List<BarisMentah> _terbaru(Iterable<BarisMentah> isi) => isi.map(_salin).toList()
-    ..sort((a, b) => (b['dibuat'] as String).compareTo(a['dibuat'] as String));
+  List<BarisMentah> _terbaru(Iterable<BarisMentah> isi) =>
+      isi.map(_salin).toList()..sort(
+        (a, b) => (b['dibuat'] as String).compareTo(a['dibuat'] as String),
+      );
 
   void _isiAwal() {
     void tambah(
@@ -211,18 +213,47 @@ class ServerSimulasi {
       });
     }
 
-    tambah('u1', 'Budi Santoso', 'AC ruang kelas tidak dingin',
-        'AC di ruang B-204 mati sejak minggu lalu.', 'rusak',
-        'Gedung B, R. 204', 'menunggu', 3);
-    tambah('u1', 'Budi Santoso', 'Kursi laboratorium patah',
-        'Tiga kursi di lab jaringan patah sandarannya.', 'dirusak',
-        'Lab Jaringan', 'diproses', 6, 'Sedang dijadwalkan teknisi.');
-    tambah('u2', 'Sari Dewi', 'Proyektor dipakai kegiatan non-akademik',
-        'Proyektor dipakai nonton film di luar jam kuliah.',
-        'disalahgunakan', 'Gedung A, R. 101', 'selesai', 10,
-        'Sudah ditegur dan dipasang pengumuman.');
-    tambah('u2', 'Sari Dewi', 'Keran toilet bocor',
-        'Keran wastafel toilet lantai 2 terus menetes.', 'rusak',
-        'Gedung A, Toilet Lt. 2', 'menunggu', 1);
+    tambah(
+      'u1',
+      'Budi Santoso',
+      'AC ruang kelas tidak dingin',
+      'AC di ruang B-204 mati sejak minggu lalu.',
+      'rusak',
+      'Gedung B, R. 204',
+      'menunggu',
+      3,
+    );
+    tambah(
+      'u1',
+      'Budi Santoso',
+      'Kursi laboratorium patah',
+      'Tiga kursi di lab jaringan patah sandarannya.',
+      'dirusak',
+      'Lab Jaringan',
+      'diproses',
+      6,
+      'Sedang dijadwalkan teknisi.',
+    );
+    tambah(
+      'u2',
+      'Sari Dewi',
+      'Proyektor dipakai kegiatan non-akademik',
+      'Proyektor dipakai nonton film di luar jam kuliah.',
+      'disalahgunakan',
+      'Gedung A, R. 101',
+      'selesai',
+      10,
+      'Sudah ditegur dan dipasang pengumuman.',
+    );
+    tambah(
+      'u2',
+      'Sari Dewi',
+      'Keran toilet bocor',
+      'Keran wastafel toilet lantai 2 terus menetes.',
+      'rusak',
+      'Gedung A, Toilet Lt. 2',
+      'menunggu',
+      1,
+    );
   }
 }

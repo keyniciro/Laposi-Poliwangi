@@ -5,7 +5,7 @@ import 'package:image_picker/image_picker.dart' show XFile;
 
 import 'klien_api.dart';
 import 'service_laporan.dart';
-import 'tipe_data.dart';
+import '../../models/tipe_data.dart';
 
 /// Laporan sungguhan lewat API (tabel `reports` dan kawan-kawan di MySQL).
 /// Kontraknya sama dengan [ServiceLaporanSimulasi].
@@ -29,9 +29,8 @@ class ServiceLaporanApi implements ServiceLaporan {
 
   @override
   Future<List<BarisMentah>> daftarMilik() => _lindungi(
-    () async => KlienApi.larik(
-      await _api.panggil('GET', 'laporan/saya', token: token),
-    ),
+    () async =>
+        KlienApi.larik(await _api.panggil('GET', 'laporan/saya', token: token)),
   );
 
   @override

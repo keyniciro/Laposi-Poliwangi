@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:laposi_poliwangi/data/klien_api.dart';
-import 'package:laposi_poliwangi/data/service_auth_api.dart';
-import 'package:laposi_poliwangi/data/service_laporan_api.dart';
-import 'package:laposi_poliwangi/data/tipe_data.dart';
+import 'package:laposi_poliwangi/data/datasources/klien_api.dart';
+import 'package:laposi_poliwangi/data/datasources/service_auth_api.dart';
+import 'package:laposi_poliwangi/data/datasources/service_laporan_api.dart';
+import 'package:laposi_poliwangi/models/tipe_data.dart';
 
-import 'palsu.dart';
+import '../palsu.dart';
 
 http.Response json(Object isi, [int kode = 200]) => http.Response(
   jsonEncode(isi),

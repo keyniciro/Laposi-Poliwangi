@@ -1,6 +1,6 @@
 import 'klien_api.dart';
 import 'service_auth.dart';
-import 'tipe_data.dart';
+import '../../models/tipe_data.dart';
 
 /// Autentikasi sungguhan ke API (tabel `users` di MySQL).
 /// Kontraknya sama dengan [ServiceAuthSimulasi].
@@ -11,13 +11,13 @@ class ServiceAuthApi implements ServiceAuth {
 
   /// [nama] boleh NIM/NIP atau email.
   @override
-  Future<BarisMentah> masuk(String nama, String sandi) async =>
-      KlienApi.objek(
-        await _api.panggil('POST', 'auth/masuk', isi: {
-          'nama': nama,
-          'sandi': sandi,
-        }),
-      );
+  Future<BarisMentah> masuk(String nama, String sandi) async => KlienApi.objek(
+    await _api.panggil(
+      'POST',
+      'auth/masuk',
+      isi: {'nama': nama, 'sandi': sandi},
+    ),
+  );
 
   @override
   Future<BarisMentah> profil(String token) async =>
@@ -36,11 +36,10 @@ class ServiceAuthApi implements ServiceAuth {
     required String email,
     required String sandi,
   }) async => KlienApi.objek(
-    await _api.panggil('POST', 'auth/daftar', isi: {
-      'nama': nama,
-      'nim_nip': nimNip,
-      'email': email,
-      'sandi': sandi,
-    }),
+    await _api.panggil(
+      'POST',
+      'auth/daftar',
+      isi: {'nama': nama, 'nim_nip': nimNip, 'email': email, 'sandi': sandi},
+    ),
   );
 }
